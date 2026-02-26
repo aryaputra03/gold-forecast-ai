@@ -1,0 +1,40 @@
+ts-inference-engine/
+├── artifacts/                  # 📦 TEMPAT PENYIMPANAN MODEL
+│   ├── arima_model.pkl         # File binary model ARIMA
+│   └── sarima_model.pkl        # File binary model SARIMA
+│
+├── config/                     # ⚙️ PENGATURAN & KONFIGURASI
+│   ├── __init__.py
+│   └── settings.py             # Menyimpan konstanta (Path, Cache TTL, API Key)
+│
+├── src/                        # 🧠 LOGIKA UTAMA (CORE LOGIC)
+│   ├── __init__.py
+│   ├── loader.py               # Script untuk me-load model ke RAM (Singleton)
+│   ├── predictor.py            # Logika forecasting & komparasi (Fitur 1)
+│   ├── utils.py                # Fungsi bantu (misal: date formatter)
+│   ├── database.py             # Koneksi antara database postgresql (supabase) dengan project
+│   ├── models.py               # Struktur Database
+│   └── crud.py                 # Komunikasi sistem dengan datasabe 
+│
+├── scripts/
+│   └── seed_data.py            # Import Data
+│
+├── api/                        # 🔌 INTERFACE BACKEND (FastAPI)
+│   ├── __init__.py
+│   ├── main.py                 # Entry point server API
+│   └── schemas.py              # Validasi format input/output JSON
+│
+├── dashboard/                  # 📊 INTERFACE FRONTEND (Streamlit)
+│   └── app.py                  # Tampilan Dashboard & Grafik
+│
+├── tests/                      # 🧪 PENGUJIAN OTOMATIS
+│   ├── __init__.py
+│   └── test_predictor.py       # Unit test untuk memastikan prediksi benar
+│
+├── notebook/
+│   └── main.ipynb
+│
+├── .env                        # Environment Variables (Rahasia/Sensitif)
+├── .gitignore                  # File yang diabaikan git
+├── requirements.txt            # Daftar library python
+└── README.md                   # Dokumentasi cara pakai
